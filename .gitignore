@@ -1,3 +1,21 @@
 result
+result-*
 .DS_Store
 .idea
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.log
+
+# Editor
+.vscode/
+*.swp
+*~
+
+# Direnv
+.direnv/
+.envrc.local
