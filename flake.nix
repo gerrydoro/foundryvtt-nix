@@ -5,8 +5,8 @@
     the browser.
   '';
 
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
-
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    
   outputs =
     { self, nixpkgs, ... }:
     let
@@ -23,13 +23,20 @@
 
       forEachSystem = systems: f: lib.genAttrs systems (system: f system);
       forAllSystems = forEachSystem (darwin ++ linux);
+
+      pkgsFor =
+        system:
+        import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        };
     in
     {
       nixosModules.foundryvtt = import ./modules/foundryvtt self;
       packages = forAllSystems (
         system:
         let
-          pkgs = nixpkgs.legacyPackages.${system};
+          pkgs = pkgsFor system;
           mkFoundry = attrs: (pkgs.callPackage ./pkgs/foundryvtt { }).overrideAttrs (old: old // attrs);
         in
         {
