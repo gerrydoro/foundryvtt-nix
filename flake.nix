@@ -6,7 +6,7 @@
   '';
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
-    
+
   outputs =
     { self, nixpkgs, ... }:
     let
@@ -36,7 +36,16 @@
       packages = forAllSystems (
         system:
         let
-          pkgs = pkgsFor system;
+          pkgs = import nixpkgs {
+            inherit system;
+
+            config.allowUnfreePredicate =
+              pkg:
+              builtins.elem (lib.getName pkg) [
+                "FoundryVTT-Linux"
+              ];
+
+          };
           mkFoundry = attrs: (pkgs.callPackage ./pkgs/foundryvtt { }).overrideAttrs (old: old // attrs);
         in
         {

@@ -4,14 +4,15 @@ This is repo packages FoundryVTT for use with NixOS and Nix. It only includes th
 We use FoundryVTT intermitently, but I’ve subscribed to notifications on foundryvtt/foundryvtt in
 the hope I can do a better job keeping up to date with releases when we’re not actively playing.
 
-The NixOS module targets the latest release of NixOS. That’s 25.05. 
+The NixOS module targets the latest release of NixOS. That’s 26.11.
 
 ## Using the Module
 
 To use the module, add it to the modules list in your NixOS configuration. See below for an example `flake.nix` and
 `configuration.nix`. See [modules/foundryvtt/default.nix][1] for the available options.
 
-#### `flake.nix`
+### `flake.nix`
+
 ```nix
 {
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
@@ -23,14 +24,14 @@ To use the module, add it to the modules list in your NixOS configuration. See b
       specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
-	    inputs.foundryvtt.nixosModules.foundryvtt
+     inputs.foundryvtt.nixosModules.foundryvtt
       ];
     };
   };
 }
 ```
 
-#### `configuration.nix`
+### `configuration.nix`
 
 ```nix
 {
@@ -116,7 +117,7 @@ The FoundryVTT version can be overriden using `overrideAttrs`.
 
 ## Performing a Foundry Upgrade
 
-1. Download the new Linux version of Foundry from your licensed account at https://foundryvtt.com/.
+1. Download the new Linux version of Foundry from your licensed account at <https://foundryvtt.com/>.
    Note: FoundryVTT now offers a separate, Node.js download. Use the Linux download.
 
 2. Run `nix build .#foundryvtt.passthru.updateScript && ./result <path to download>/FoundryVTT-Linux-<version>.zip <release type>`
